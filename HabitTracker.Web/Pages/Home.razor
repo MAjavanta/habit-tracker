@@ -1,7 +1,28 @@
 ﻿@page "/"
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Today</PageTitle>
 
-<h1>Hello, world!</h1>
+<h1>Today's Habits</h1>
 
-Welcome to your new app.
+<div class="form-check">
+    <input class="form-check-input" type="checkbox" id="morning" @bind="morningRoutineComplete" />
+    <label class="form-check-label" for="morning">Morning routine</label>
+</div>
+
+<div class="form-check">
+    <input class="form-check-input" type="checkbox" id="coding" @bind="codingPracticeComplete" />
+    <label class="form-check-label" for="coding">Coding practice</label>
+</div>
+
+<div class="form-check">
+    <input class="form-check-input" type="checkbox" id="evening" @bind="eveningRoutineComplete" />
+    <label class="form-check-label" for="evening">Evening routine</label>
+</div>
+
+@code
+{
+    private bool morningRoutineComplete;
+    private bool codingPracticeComplete;
+    private bool eveningRoutineComplete;
+
+}
