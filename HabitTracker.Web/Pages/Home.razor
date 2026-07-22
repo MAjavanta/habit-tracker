@@ -1,28 +1,20 @@
 ﻿@page "/"
+@inject HabitService Habit
 
 <PageTitle>Today</PageTitle>
 
 <h1>Today's Habits</h1>
 
-<div class="form-check">
-    <input class="form-check-input" type="checkbox" id="morning" @bind="morningRoutineComplete" />
-    <label class="form-check-label" for="morning">Morning routine</label>
-</div>
-
-<div class="form-check">
-    <input class="form-check-input" type="checkbox" id="coding" @bind="codingPracticeComplete" />
-    <label class="form-check-label" for="coding">Coding practice</label>
-</div>
-
-<div class="form-check">
-    <input class="form-check-input" type="checkbox" id="evening" @bind="eveningRoutineComplete" />
-    <label class="form-check-label" for="evening">Evening routine</label>
-</div>
+@foreach (var habit in Habit.Habits)
+{
+    <div class="form-check">
+        <input class=" form-check-input" type="checkbox" id="@habit.Id" @bind:get="Habit.IsDone(habit.Id, today)"
+               @bind:set="(done) => Habit.SetDone(habit.Id, today, done)" />
+        <label for="@habit.Id">@habit.Name @habit.Icon</label>
+    </div>
+}
 
 @code
 {
-    private bool morningRoutineComplete;
-    private bool codingPracticeComplete;
-    private bool eveningRoutineComplete;
-
+    private DateOnly today = DateOnly.FromDateTime(DateTime.Now);
 }
