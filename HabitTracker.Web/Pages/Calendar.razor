@@ -1,5 +1,54 @@
 @page "/calendar"
+@inject HabitService Habit
 
 <PageTitle>Calendar</PageTitle>
 
-<h1>Calendar view</h1>
+<MudText Class="mb-4" Typo="Typo.h4">Calendar view</MudText>
+<MudPaper Elevation="2">
+    <div>
+        <MudIconButton Icon="@Icons.Material.Filled.ChevronLeft" />
+        <MudText Typo="Typo.h6">@currentMonth.ToString("MMMM yyyy")</MudText>
+        <MudIconButton Icon="@Icons.Material.Filled.ChevronRight" />
+    </div>
+    <div class="calendar-grid">
+        @foreach (var day in daysOfWeek)
+        {
+            <div>@day</div>
+        }
+        @for (var i = 0; i < LeadingBlanks; i++)
+        {
+            <div class="calendar-cell">0</div>
+        }
+        @for (var day = 1; day <= DaysInMonth; day++)
+        {
+            var date = new DateOnly(currentMonth.Year, currentMonth.Month, day);
+            <div class="calendar-cell">
+                <div>@day</div>
+                <div class="day-icons">
+                    @foreach (var habit in Habit.Habits)
+                    {
+                        if (Habit.IsDone(habit.Id, date))
+                        {
+                            <div>@habit.Icon</div>
+                        }
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</MudPaper>
+
+@code {
+    private DateOnly today = DateOnly.FromDateTime(DateTime.Now);
+    private string[] daysOfWeek = [
+        "Mon", "Tues", "Wed", "Thur", "Fri", "Sat", "Sun"
+    ];
+
+    private DateOnly currentMonth;
+    private int LeadingBlanks => ((int)currentMonth.DayOfWeek + 6) % 7;
+    private int DaysInMonth => DateTime.DaysInMonth(currentMonth.Year, currentMonth.Month);
+    protected override void OnInitialized()
+    {
+        currentMonth = new DateOnly(today.Year, today.Month, 1);
+    }
+}
