@@ -1,0 +1,52 @@
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.day-header {
+    text-align: center;
+    font-weight: 600;
+    padding: 8px 0;
+    color: var(--mud-palette-text-secondary);
+    font-size: 0.85rem;
+}
+
+.calendar-cell {
+    aspect-ratio: 1;
+    border: 1px solid var(--mud-palette-divider);
+    border-radius: 4px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    min-height: 60px;
+}
+
+.calendar-cell.blank {
+    border: none;
+}
+
+.calendar-cell.today {
+    border-color: var(--mud-palette-primary);
+    border-width: 2px;
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.day-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    font-size: 1rem;
+}

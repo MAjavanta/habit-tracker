@@ -1,5 +1,57 @@
 @page "/progress"
+@inject HabitService Habits
 
 <PageTitle>Progress</PageTitle>
 
-<h1>Progress View</h1>
+<MudText Typo="Typo.h4" Class="mb-4">Progress</MudText>
+
+<MudPaper Class="pa-4">
+    <MudText Typo="Typo.body2" Class="mb-3">
+        Last @daysToShow days
+    </MudText>
+
+    <div class="progress-scroll">
+        <table class="progress-table">
+            <thead>
+                <tr>
+                    <th class="habit-column">Habit</th>
+                    @foreach (var date in dateRange)
+                    {
+                        <th class="day-column">
+                            <div class="day-name">@date.ToString("ddd")</div>
+                            <div class="day-num">@date.Day</div>
+                        </th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var habit in Habits.Habits)
+                {
+                    <tr>
+                        <td class="habit-column">@habit.Icon @habit.Name</td>
+                        @foreach (var date in dateRange)
+                        {
+                            <td class="day-column">
+                                @if (Habits.IsDone(habit.Id, date))
+                                {
+                                    <MudIcon Icon="@Icons.Material.Filled.Check" Color="Color.Success" Size="Size.Small" />
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</MudPaper>
+
+@code {
+    private const int daysToShow = 14;
+
+    private readonly DateOnly today = DateOnly.FromDateTime(DateTime.Now);
+
+    private List<DateOnly> dateRange = Enumerable
+        .Range(0, daysToShow)
+        .Select(i => DateOnly.FromDateTime(DateTime.Now).AddDays(-(daysToShow - 1 - i)))
+        .ToList();
+}

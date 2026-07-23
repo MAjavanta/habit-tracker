@@ -1,0 +1,40 @@
+.progress-scroll {
+    overflow-x: auto;
+}
+
+.progress-table {
+    border-collapse: collapse;
+    min-width: max-content;
+}
+
+.progress-table th,
+.progress-table td {
+    border: 1px solid var(--mud-palette-divider);
+    padding: 8px;
+    text-align: center;
+}
+
+.habit-column {
+    text-align: left;
+    white-space: nowrap;
+    position: sticky;
+    left: 0;
+    background-color: var(--mud-palette-surface);
+    z-index: 1;
+    min-width: 140px;
+}
+
+.day-column {
+    min-width: 48px;
+}
+
+.day-name {
+    font-size: 0.7rem;
+    color: var(--mud-palette-text-secondary);
+    text-transform: uppercase;
+}
+
+.day-num {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
