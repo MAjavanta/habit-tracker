@@ -1,0 +1,10 @@
+<MudPaper Elevation="1" Class="pa-3 mb-2" Outlined="true">
+    <MudCheckBox T="bool" Value="Done" ValueChanged="DoneChanged" Color="Color.Success"
+                 Label="@($"{Habit.Name} {Habit.Icon}")" />
+</MudPaper>
+
+@code {
+    [Parameter, EditorRequired] public Habit Habit { get; set; }
+    [Parameter] public bool Done { get; set; }
+    [Parameter] public EventCallback<bool> DoneChanged { get; set; }
+}
