@@ -1,0 +1,15 @@
+<div class="calendar-cell @(IsToday ? "today" : "")">
+    <div class="day-number">@Date.Day</div>
+    <div class="day-icons">
+        @foreach (var habit in CompletedHabits)
+        {
+            <span>@habit.Icon</span>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IEnumerable<Habit> CompletedHabits { get; set; } = [];
+    [Parameter, EditorRequired] public DateOnly Date { get; set; }
+    [Parameter] public bool IsToday { get; set; }
+}

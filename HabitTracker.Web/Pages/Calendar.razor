@@ -20,15 +20,17 @@
 
         @for (var i = 0; i < LeadingBlanks; i++)
         {
-            <div class="calendar-cell blank"></div>
+            <div class="blank-cell"></div>
         }
 
         @for (var day = 1; day <= DaysInMonth; day++)
         {
             var date = new DateOnly(currentMonth.Year, currentMonth.Month, day);
             var isToday = date == today;
+            var completedHabits = Habits.Habits.Where(h => Habits.IsDone(h.Id, date));
 
-            <div class="calendar-cell @(isToday ? "today" : "")">
+            <CalendarCell CompletedHabits="completedHabits" Date="date" IsToday="isToday" />
+            @* <div class="calendar-cell @(isToday ? "today" : "")">
                 <div class="day-number">@day</div>
                 <div class="day-icons">
                     @foreach (var habit in Habits.Habits)
@@ -39,7 +41,7 @@
                         }
                     }
                 </div>
-            </div>
+            </div> *@
         }
     </div>
 </MudPaper>

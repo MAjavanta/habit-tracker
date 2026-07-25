@@ -20,33 +20,7 @@
     font-size: 0.85rem;
 }
 
-.calendar-cell {
+.blank-cell {
     aspect-ratio: 1;
-    border: 1px solid var(--mud-palette-divider);
-    border-radius: 4px;
-    padding: 4px;
-    display: flex;
-    flex-direction: column;
-    min-height: 60px;
-}
-
-.calendar-cell.blank {
     border: none;
-}
-
-.calendar-cell.today {
-    border-color: var(--mud-palette-primary);
-    border-width: 2px;
-}
-
-.day-number {
-    font-size: 0.85rem;
-    font-weight: 500;
-}
-
-.day-icons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px;
-    font-size: 1rem;
 }
