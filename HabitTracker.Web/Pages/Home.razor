@@ -3,13 +3,17 @@
 
 <PageTitle>Today</PageTitle>
 
-<h1>Today's Habits</h1>
+<MudText Typo="Typo.h4">Today's Habits</MudText>
 
 @foreach (var habit in Habit.Habits)
 {
     <HabitCard Habit="habit" Done="Habit.IsDone(habit.Id, today)"
                DoneChanged="(done) => Habit.SetDoneAsync(habit.Id, today, done)" />
 }
+
+<MudLink Href="/new-habit">
+    New Habit
+</MudLink>
 
 @code
 {
