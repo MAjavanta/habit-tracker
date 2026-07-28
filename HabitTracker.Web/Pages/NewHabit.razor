@@ -1,0 +1,30 @@
+@page "/new-habit"
+@inject HabitService Habits
+
+<PageTitle>New Habit</PageTitle>
+
+<MudText Typo="Typo.h4">Create A New Habit</MudText>
+
+<MudForm @ref="form">
+    <MudTextField T="string" @bind-Value="newHabitName" Label="Habit Name" />
+    <EmojiPicker @bind-Selected="newHabitIcon" />
+</MudForm>
+
+<MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SubmitNewHabit">Submit</MudButton>
+
+@code {
+    private MudForm form = null!;
+    private string? newHabitName;
+    private string? newHabitIcon;
+
+    private async Task SubmitNewHabit()
+    {
+        if (newHabitIcon is null || string.IsNullOrEmpty(newHabitName))
+        {
+            return;
+        }
+        var newHabit = new Habit() { Name = newHabitName, Icon = newHabitIcon };
+
+        await Habits.CreateHabit(newHabit);
+    }
+}

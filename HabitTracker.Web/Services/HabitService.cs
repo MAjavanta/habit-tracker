@@ -1,7 +1,6 @@
 using System.Text.Json;
 using HabitTracker.Web.Models;
 using Microsoft.JSInterop;
-using MudBlazor;
 
 namespace HabitTracker.Web.Services;
 
@@ -13,10 +12,7 @@ public class HabitService(IJSRuntime ijsRuntime)
 
     public List<Habit> DefaultHabits { get; } =
     [
-        new Habit { Id = "morning-routine", Name = "Morning Routine", Icon = "🌅" },
         new Habit { Id = "exercise", Name = "15 min exercise", Icon = "🏃‍➡️" },
-        new Habit { Id = "clean-up", Name = "10 min tidy", Icon = "🧹" },
-        new Habit { Id = "evening-routine", Name = "Evening Routine", Icon = "🌃" }
     ];
 
     public List<Habit> Habits { get; private set; } = [];
@@ -48,6 +44,20 @@ public class HabitService(IJSRuntime ijsRuntime)
         catch (JsonException) { }
 
         return fallback;
+    }
+
+    public async Task CreateHabit(Habit habit)
+    {
+        Habits.Add(habit);
+        var habitsJson = JsonSerializer.Serialize(Habits);
+        await ijsRuntime.InvokeVoidAsync("localStorage.setItem", HABITS_STORAGE, habitsJson);
+    }
+
+    public async Task RemoveHabit(string habitId)
+    {
+        Habits.RemoveAll(h => h.Id == habitId);
+        var habitsJson = JsonSerializer.Serialize(Habits);
+        await ijsRuntime.InvokeVoidAsync("localStorage.setItem", HABITS_STORAGE, habitsJson);
     }
 
     public bool IsDone(string habitId, DateOnly date) =>

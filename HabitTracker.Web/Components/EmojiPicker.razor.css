@@ -1,0 +1,25 @@
+.emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    max-width: 400px;
+}
+
+.emoji-option {
+    font-size: 1.4rem;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: none;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.emoji-option:hover {
+    background-color: var(--mud-palette-action-default-hover);
+}
+
+.emoji-option.selected {
+    border-color: var(--mud-palette-primary);
+    background-color: var(--mud-palette-primary-hover);
+}
