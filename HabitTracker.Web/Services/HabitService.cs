@@ -46,14 +46,14 @@ public class HabitService(IJSRuntime ijsRuntime)
         return fallback;
     }
 
-    public async Task CreateHabit(Habit habit)
+    public async Task CreateHabitAsync(Habit habit)
     {
         Habits.Add(habit);
         var habitsJson = JsonSerializer.Serialize(Habits);
         await ijsRuntime.InvokeVoidAsync("localStorage.setItem", HABITS_STORAGE, habitsJson);
     }
 
-    public async Task RemoveHabit(string habitId)
+    public async Task RemoveHabitAsync(string habitId)
     {
         Habits.RemoveAll(h => h.Id == habitId);
         var habitsJson = JsonSerializer.Serialize(Habits);

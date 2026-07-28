@@ -8,7 +8,7 @@
 @foreach (var habit in Habit.Habits)
 {
     <HabitCard Habit="habit" Done="Habit.IsDone(habit.Id, today)"
-               DoneChanged="(done) => Habit.SetDoneAsync(habit.Id, today, done)" />
+               DoneChanged="(done) => Habit.SetDoneAsync(habit.Id, today, done)" OnDelete="HandleDelete" />
 }
 
 <MudLink Href="/new-habit">
@@ -18,4 +18,8 @@
 @code
 {
     private DateOnly today = DateOnly.FromDateTime(DateTime.Now);
+    private async Task HandleDelete(Habit habit)
+    {
+        await Habit.RemoveHabitAsync(habit.Id);
+    }
 }

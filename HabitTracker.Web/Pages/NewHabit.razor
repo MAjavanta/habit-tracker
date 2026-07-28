@@ -19,12 +19,14 @@
 
     private async Task SubmitNewHabit()
     {
-        if (newHabitIcon is null || string.IsNullOrEmpty(newHabitName))
+        await form.ValidateAsync();
+
+        if (newHabitIcon is null || string.IsNullOrEmpty(newHabitName) || !form.IsValid)
         {
             return;
         }
         var newHabit = new Habit() { Name = newHabitName, Icon = newHabitIcon };
 
-        await Habits.CreateHabit(newHabit);
+        await Habits.CreateHabitAsync(newHabit);
     }
 }
