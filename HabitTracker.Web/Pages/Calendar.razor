@@ -5,7 +5,7 @@
 
 <MudText Typo="Typo.h4" Class="mb-4">Calendar</MudText>
 
-<MudPaper Class="pa-4">
+<MudPaper Class="pa-2 pa-sm-4">
     <div class="calendar-header">
         <MudIconButton Icon="@Icons.Material.Filled.ChevronLeft" OnClick="PreviousMonth" />
         <MudText Typo="Typo.h6">@currentMonth.ToString("MMMM yyyy")</MudText>
@@ -29,28 +29,23 @@
             var isToday = date == today;
             var completedHabits = Habits.Habits.Where(h => Habits.IsDone(h.Id, date));
 
-            <CalendarCell CompletedHabits="completedHabits" Date="date" IsToday="isToday" />
-            @* <div class="calendar-cell @(isToday ? "today" : "")">
-                <div class="day-number">@day</div>
-                <div class="day-icons">
-                    @foreach (var habit in Habits.Habits)
-                    {
-                        if (Habits.IsDone(habit.Id, date))
-                        {
-                            <span class="habit-icon">@habit.Icon</span>
-                        }
-                    }
-                </div>
-            </div> *@
+            <CalendarCell @key="date"
+                          CompletedHabits="completedHabits"
+                          Date="date"
+                          IsToday="isToday"
+                          OnSelect="SelectDay" />
         }
     </div>
 </MudPaper>
+
+<DayHabitsDialog @bind-Date="selectedDate" OnChanged="StateHasChanged" />
 
 @code {
     private readonly DateOnly today = DateOnly.FromDateTime(DateTime.Now);
     private readonly string[] dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
     private DateOnly currentMonth;
+    private DateOnly? selectedDate;
 
     private int LeadingBlanks => ((int)currentMonth.DayOfWeek + 6) % 7;
     private int DaysInMonth => DateTime.DaysInMonth(currentMonth.Year, currentMonth.Month);
@@ -62,4 +57,6 @@
 
     private void PreviousMonth() => currentMonth = currentMonth.AddMonths(-1);
     private void NextMonth() => currentMonth = currentMonth.AddMonths(1);
+
+    private void SelectDay(DateOnly date) => selectedDate = date;
 }

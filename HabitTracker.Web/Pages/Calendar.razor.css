@@ -8,16 +8,17 @@
 
 .calendar-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
 }
 
 .day-header {
     text-align: center;
     font-weight: 600;
-    padding: 8px 0;
+    padding: 4px 0;
     color: var(--mud-palette-text-secondary);
-    font-size: 0.85rem;
+    font-size: clamp(0.6rem, 2.4vw, 0.85rem);
+    overflow: hidden;
 }
 
 .blank-cell {

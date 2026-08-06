@@ -1,0 +1,50 @@
+@inject HabitService Habits
+
+<MudDialog Visible="Date is not null" VisibleChanged="HandleVisibleChanged" Options="options">
+    <TitleContent>
+        <MudText Typo="Typo.h6">@Date?.ToString("ddd d MMM yyyy")</MudText>
+    </TitleContent>
+    <DialogContent>
+        @if (Habits.Habits.Count == 0)
+        {
+            <MudText Typo="Typo.body2">No habits yet — create one first.</MudText>
+        }
+        else if (Date is DateOnly date)
+        {
+            @foreach (var habit in Habits.Habits)
+            {
+                <MudCheckBox @key="habit.Id" T="bool" Value="Habits.IsDone(habit.Id, date)"
+                             ValueChanged="done => ToggleAsync(habit, date, done)" Color="Color.Success"
+                             Label="@($"{habit.Icon} {habit.Name}")" />
+            }
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Close">Done</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [Parameter, EditorRequired] public DateOnly? Date { get; set; }
+    [Parameter] public EventCallback<DateOnly?> DateChanged { get; set; }
+
+    [Parameter] public EventCallback OnChanged { get; set; }
+
+    private readonly DialogOptions options = new()
+    {
+        MaxWidth = MaxWidth.ExtraSmall,
+        FullWidth = true,
+        CloseButton = true,
+        BackdropClick = true
+    };
+
+    private Task Close() => DateChanged.InvokeAsync(null);
+
+    private Task HandleVisibleChanged(bool visible) => visible ? Task.CompletedTask : Close();
+
+    private async Task ToggleAsync(Habit habit, DateOnly date, bool done)
+    {
+        await Habits.SetDoneAsync(habit.Id, date, done);
+        await OnChanged.InvokeAsync();
+    }
+}

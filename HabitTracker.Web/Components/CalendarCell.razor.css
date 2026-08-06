@@ -2,22 +2,45 @@
     aspect-ratio: 1;
     border: 1px solid var(--mud-palette-divider);
     border-radius: 4px;
-    padding: 4px;
+    padding: 2px;
     display: flex;
     flex-direction: column;
-    min-height: 60px;
+
+    container-type: inline-size;
+    overflow: hidden;
+
+    background: none;
+    font-family: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.calendar-cell:hover {
+    background-color: var(--mud-palette-action-default-hover);
 }
 
 .day-number {
-    font-size: 0.85rem;
+    font-size: clamp(0.55rem, 22cqw, 0.85rem);
     font-weight: 500;
+    line-height: 1.1;
+    flex: 0 0 auto;
 }
 
 .day-icons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px;
-    font-size: 1rem;
+    flex: 1 1 auto;
+    min-height: 0;
+
+    display: grid;
+    grid-template-columns: repeat(var(--icon-cols, 1), 1fr);
+    align-content: center;
+    justify-items: center;
+    line-height: 1;
+
+    font-size: min(
+        calc(80cqw / var(--icon-cols, 1)),
+        calc(50cqw / var(--icon-rows, 1))
+    );
 }
 
 .calendar-cell.today {

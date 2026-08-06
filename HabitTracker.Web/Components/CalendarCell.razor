@@ -1,15 +1,29 @@
-<div class="calendar-cell @(IsToday ? "today" : "")">
+<button type="button" class="calendar-cell @(IsToday ? "today" : "")"
+        style="--icon-cols:@iconCols; --icon-rows:@iconRows" @onclick="() => OnSelect.InvokeAsync(Date)">
     <div class="day-number">@Date.Day</div>
     <div class="day-icons">
-        @foreach (var habit in CompletedHabits)
+        @foreach (var habit in completed)
         {
-            <span>@habit.Icon</span>
+            <span @key="habit.Id">@habit.Icon</span>
         }
     </div>
-</div>
+</button>
 
 @code {
     [Parameter, EditorRequired] public IEnumerable<Habit> CompletedHabits { get; set; } = [];
     [Parameter, EditorRequired] public DateOnly Date { get; set; }
     [Parameter] public bool IsToday { get; set; }
+    [Parameter] public EventCallback<DateOnly> OnSelect { get; set; }
+
+    private List<Habit> completed = [];
+    private int iconCols = 1;
+    private int iconRows = 1;
+
+    protected override void OnParametersSet()
+    {
+        completed = CompletedHabits.ToList();
+
+        iconCols = Math.Max(1, (int)Math.Ceiling(Math.Sqrt(completed.Count)));
+        iconRows = Math.Max(1, (int)Math.Ceiling(completed.Count / (double)iconCols));
+    }
 }
